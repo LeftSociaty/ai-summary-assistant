@@ -1,0 +1,18 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/ *.swp
+*.swo
+
+# Temporary files
+*.log
+tmp/
+temp/
+
+# Configuration (if any local ones are added later)
+.env
+.env.local

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>通用 AI 总结助手</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="adapters/base.js"></script>
+  <script src="adapters/feishu.js"></script>
+  <script src="adapters/generic.js"></script>
+  <!-- 本地依赖库 -->
+  <script src="lib/marked.min.js"></script>
+  <script src="lib/d3.min.js"></script>
+  <script src="lib/markmap-lib.js"></script>
+  <script src="lib/markmap-view.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- 头部状态栏 -->
+    <div class="header">
+      <h1>通用 AI 总结助手</h1>
+      <div id="status" class="status"></div>
+    </div>
+
+    <!-- 主Tab切换 -->
+    <div class="tabs main-tabs">
+      <button class="tab-btn active" data-tab="chat">对话</button>
+      <button class="tab-btn" data-tab="summary">总结</button>
+    </div>
+
+    <!-- 对话Tab内容 -->
+    <div id="chat-tab" class="tab-content active">
+      <div id="chat-messages" class="messages"></div>
+      <div class="input-area">
+        <textarea id="chat-input" placeholder="输入您的问题..." rows="3"></textarea>
+        <button id="send-btn" class="btn-primary">发送</button>
+      </div>
+    </div>
+
+    <!-- 总结Tab内容 -->
+    <div id="summary-tab" class="tab-content">
+      <!-- 总结子Tab -->
+      <div class="tabs sub-tabs">
+        <button class="sub-tab-btn active" data-subtab="overview">概要</button>
+        <button class="sub-tab-btn" data-subtab="deep-read">精读</button>
+        <button class="sub-tab-btn" data-subtab="mindmap">思维导图</button>
+      </div>
+
+      <!-- 概要内容 -->
+      <div id="overview-subtab" class="subtab-content active">
+        <div id="overview-content" class="summary-content">
+          <p class="placeholder">切换到此标签时将自动生成文档概要...</p>
+        </div>
+      </div>
+
+      <!-- 精读内容 -->
+      <div id="deep-read-subtab" class="subtab-content">
+        <button id="deep-read-btn" class="btn-secondary">开始精读分析</button>
+        <div id="deep-read-content" class="summary-content"></div>
+      </div>
+
+      <!-- 思维导图内容 -->
+      <div id="mindmap-subtab" class="subtab-content">
+        <div class="mindmap-container">
+          <div id="mindmap-source" class="mindmap-source">
+            <h3>Markdown源码</h3>
+            <div id="mindmap-md-content" class="md-content"></div>
+          </div>
+          <div id="mindmap-render" class="mindmap-render">
+            <h3>思维导图</h3>
+            <svg id="markmap-svg"></svg>
+          </div>
+        </div>
+        <button id="mindmap-btn" class="btn-secondary">生成思维导图</button>
+      </div>
+    </div>
+
+    <!-- 配置提示 -->
+    <div id="config-notice" class="config-notice hidden">
+      <p>请先完成配置 <a href="#" id="open-options">打开配置页面</a></p>
+    </div>
+  </div>
+
+  <script src="prompts.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+
+</html>

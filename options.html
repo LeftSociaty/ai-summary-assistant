@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通用 AI 总结助手 - 配置</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="options-container">
+        <h1>通用 AI 总结助手 - 配置</h1>
+
+        <form id="options-form">
+            <!-- 飞书配置 -->
+            <fieldset>
+                <legend>飞书开放平台配置</legend>
+                <p class="hint">请在 <a href="https://open.feishu.cn/app" target="_blank">飞书开放平台</a> 创建应用并获取凭证</p>
+
+                <div class="form-group">
+                    <label for="feishu-app-id">App ID</label>
+                    <input type="text" id="feishu-app-id" placeholder="cli_xxx" />
+                </div>
+
+                <div class="form-group">
+                    <label for="feishu-app-secret">App Secret</label>
+                    <input type="password" id="feishu-app-secret" placeholder="请输入 App Secret" />
+                </div>
+            </fieldset>
+
+            <!-- LLM配置 -->
+            <fieldset>
+                <legend>大语言模型配置</legend>
+                <p class="hint">支持 OpenAI 兼容格式的 API</p>
+
+                <div class="form-group">
+                    <label for="llm-base-url">API Base URL</label>
+                    <input type="url" id="llm-base-url" placeholder="https://api.openai.com/v1" />
+                </div>
+
+                <div class="form-group">
+                    <label for="llm-model">模型名称</label>
+                    <input type="text" id="llm-model" placeholder="gpt-3.5-turbo" />
+                </div>
+
+                <div class="form-group">
+                    <label for="llm-api-key">API Key</label>
+                    <input type="password" id="llm-api-key" placeholder="sk-xxx" />
+                </div>
+            </fieldset>
+
+            <div class="button-group">
+                <button type="submit" class="btn-primary">保存配置</button>
+                <button type="button" id="reset-btn" class="btn-secondary">重置</button>
+            </div>
+        </form>
+
+        <div id="message" class="message-toast hidden"></div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>
