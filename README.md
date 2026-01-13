@@ -1,4 +1,4 @@
-# 通用 AI 总结助手 (AI Summary Assistant)
+# 通用 AI 总结助手 | AI Summary Assistant
 
 一款功能强大的 Chrome 浏览器插件，旨在通过 AI 技术帮助用户高效阅读和总结网页内容，特别针对飞书文档进行了深度优化。
 
